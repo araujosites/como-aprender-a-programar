@@ -39,6 +39,22 @@ min-height:100vh;}
     footer { border-top:1px solid #203653; padding:24px 0 34px; color:#91a5bf; font-size:13px; }
     .empty { border:1px dashed #31547c; border-radius:14px; padding:24px; color:var(--muted); line-height:1.6; }
     @media(max-width:600px) { .hero{padding-top:46px}.top{min-height:68px}.tag{font-size:10px} }
+    .btn-start {
+  display:inline-block;
+  margin-top:20px;
+  padding:15px 28px;
+  background:#1683ff;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:12px;
+  transition:0.3s;
+}
+
+.btn-start:hover {
+  background:#55a2ff;
+  transform:scale(1.05);
+}
   </style>
 </head>
 <body>
@@ -51,10 +67,11 @@ min-height:100vh;}
   <main class="wrap">
     <section class="hero">
       <div class="eyebrow">Aprende ao teu ritmo</div>
-      <h1>Começa a programar.<br><span>Um vídeo de cada vez.</span></h1>
+      <h1>O TEU FUTURO<br><span>COMEÇA AQUI!</span></h1>
       <p class="intro">Bem-vindo! Aqui vais encontrar vídeos e explicações para aprender programação passo a passo. Escolhe uma aula e começa.</p>
+      <a href="#aulas" class="btn-start">COMEÇAR A APRENDER</a>
     </section>
-    <section>
+    <section> id="aulas">
       <div class="section-head">
         <h2>As aulas</h2>
         <div class="count" id="lesson-count"></div>
