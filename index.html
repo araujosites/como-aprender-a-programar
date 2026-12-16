@@ -1,394 +1,635 @@
 
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vídeos e textos para aprender a programar, passo a passo.">
-  <title>Como Aprender a Programar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Aprender a Programar</title>
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080808;
-      --panel: #151515;
-      --panel2: #202020;
-      --red: #ff263d;
-      --red-dark: #a90020;
-      --text: #ffffff;
-      --muted: #b8b8b8;
-    }
+<style>
+:root {
+  --red: #ff3030;
+  --dark: #090909;
+  --card: #171717;
+  --text: #f5f5f5;
+  --muted: #aaa;
+}
 
-    * {
-      box-sizing: border-box;
-    }
+* { box-sizing: border-box; scroll-behavior: smooth; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 0%, #401010 0, #100909 35%, #080808 75%);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(ellipse at 50% 0%, #510014 0%, transparent 48%),
-        linear-gradient(135deg, #050505, #160309, #080808);
-      color: var(--text);
-      min-height: 100vh;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,8,8,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #402020;
+  padding: 17px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .wrap {
-      width: min(1080px, 92%);
-      margin: auto;
-    }
+.logo {
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+}
+.logo span { color: var(--red); }
 
-    header {
-      border-bottom: 1px solid #49101d;
-      background: rgba(8, 8, 8, .92);
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      backdrop-filter: blur(12px);
-    }
+nav { display: flex; gap: 20px; }
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--red); }
 
-    .top {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
+.hero {
+  min-height: 570px;
+  padding: 100px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
-    .brand {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: .5px;
-    }
+.tag {
+  color: #ff7777;
+  border: 1px solid #793030;
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
 
-    .brand span {
-      color: var(--red);
-      text-shadow: 0 0 14px #ff263d;
-    }
+h1 {
+  font-size: clamp(38px, 7vw, 75px);
+  margin: 25px 0 15px;
+  line-height: 1.05;
+  text-shadow: 0 0 25px #ff303077;
+}
 
-    .tag {
-      color: #ffb5c0;
-      font-size: 12px;
-      border: 1px solid #a90030;
-      padding: 8px 12px;
-      border-radius: 99px;
-      background: #28000b;
-    }
+h1 span { color: var(--red); }
 
-    .hero {
-      padding: 90px 0 65px;
-      position: relative;
-    }
+.hero p {
+  max-width: 620px;
+  color: #bbb;
+  font-size: 18px;
+  line-height: 1.7;
+}
 
-    .eyebrow {
-      color: #ff6577;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff4545, #b90000);
+  color: white;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .25s;
+  box-shadow: 0 5px 25px #ff303044;
+}
 
-    h1 {
-      font-size: clamp(40px, 7vw, 72px);
-      line-height: 1.03;
-      margin: 18px 0;
-      max-width: 800px;
-      font-weight: 900;
-      letter-spacing: -2px;
-    }
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 30px #ff303088;
+}
 
-    h1 span {
-      color: var(--red);
-      text-shadow: 0 0 12px #ff263d, 0 0 35px #a90020;
-    }
+.btn.secondary {
+  background: #252525;
+  border: 1px solid #555;
+  box-shadow: none;
+}
 
-    .intro {
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.7;
-      max-width: 680px;
-    }
+section { padding: 65px 7%; }
 
-    .btn-start {
-      display: inline-block;
-      margin-top: 22px;
-      padding: 16px 30px;
-      background: linear-gradient(135deg, #ff263d, #a90020);
-      color: white;
-      text-decoration: none;
-      font-weight: 900;
-      border-radius: 12px;
-      box-shadow: 0 0 22px #ff263d55;
-      transition: .3s;
-    }
+.section-title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 12px;
+}
 
-    .btn-start:hover {
-      transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 0 32px #ff263d99;
-    }
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 38px;
+}
 
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin: 30px 0 20px;
-    }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
 
-    h2 {
-      font-size: 27px;
-      margin: 0;
-    }
+.card {
+  background: linear-gradient(145deg, #1d1d1d, #111);
+  border: 1px solid #383030;
+  border-radius: 16px;
+  padding: 25px;
+  transition: .25s;
+}
 
-    .count {
-      color: var(--muted);
-      font-size: 13px;
-    }
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--red);
+  box-shadow: 0 10px 35px #ff303022;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-      padding-bottom: 60px;
-    }
+.card .number {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: bold;
+}
 
-    .card {
-      background: linear-gradient(145deg, #1b1b1b, #101010);
-      border: 1px solid #48101c;
-      border-radius: 18px;
-      overflow: hidden;
-      transition: .3s;
-      box-shadow: 0 8px 25px #00000055;
-    }
+.card h3 { font-size: 22px; }
+.card p { color: var(--muted); line-height: 1.6; }
 
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: var(--red);
-      box-shadow: 0 0 24px #ff263d30;
-    }
+.progress-area {
+  max-width: 850px;
+  margin: 0 auto 25px;
+  background: #171717;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #383030;
+}
 
-    .video {
-      aspect-ratio: 16/9;
-      background: #050505;
-    }
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 10px;
+}
 
-    .video iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
+.progress-bar {
+  height: 9px;
+  background: #333;
+  border-radius: 20px;
+  overflow: hidden;
+}
 
-    .placeholder {
-      height: 100%;
-      display: grid;
-      place-items: center;
-      color: #ff6577;
-      background: linear-gradient(135deg, #30000c, #080808);
-      font-size: 14px;
-    }
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #b90000, #ff4545);
+  transition: .4s;
+}
 
-    .body {
-      padding: 20px;
-    }
+.lesson {
+  display: none;
+  max-width: 950px;
+  margin: auto;
+  background: #141414;
+  border: 1px solid #482020;
+  border-radius: 18px;
+  padding: 30px;
+  animation: appear .4s ease;
+}
 
-    .lesson {
-      color: #ff536a;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-    }
+.lesson.active { display: block; }
 
-    h3 {
-      margin: 10px 0;
-      font-size: 20px;
-    }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    .desc {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-      margin: 0;
-      white-space: pre-line;
-    }
+.lesson-label {
+  color: #ff7777;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
 
-    .frases {
-      margin: 45px 0 65px;
-    }
+.lesson h2 { font-size: 32px; margin-bottom: 10px; }
+.lesson p { color: #bbb; line-height: 1.7; }
 
-    .frase {
-      background: linear-gradient(120deg, #1b1013, #111111);
-      border: 1px solid #641225;
-      border-left: 4px solid var(--red);
-      padding: 23px;
-      margin: 16px 0;
-      border-radius: 13px;
-      color: white;
-      font-size: 16px;
-      line-height: 1.6;
-      transition: .3s;
-    }
+.video {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin: 25px 0;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #000;
+}
 
-    .frase:hover {
-      transform: translateX(6px);
-      border-color: var(--red);
-      box-shadow: 0 0 18px #ff263d25;
-    }
+.video iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  top: 0;
+  left: 0;
+}
 
-    .empty {
-      border: 1px dashed #8b2638;
-      border-radius: 14px;
-      padding: 24px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+.code {
+  background: #080808;
+  border: 1px solid #444;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 18px;
+  overflow-x: auto;
+  color: #ffaaaa;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+}
 
-    footer {
-      border-top: 1px solid #48101c;
-      padding: 35px 0;
-      color: #aaa;
-      font-size: 13px;
-      text-align: center;
-      background: #090909;
-      line-height: 1.8;
-    }
+.challenge {
+  background: #211313;
+  border: 1px solid #663030;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 25px;
+}
 
-    footer strong {
-      color: var(--red);
-    }
+.challenge h3 { margin-top: 0; }
 
-    @media(max-width: 600px) {
-      .hero {
-        padding-top: 55px;
-      }
+.answers {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
 
-      .top {
-        min-height: 68px;
-      }
+.answer {
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  padding: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
 
-      .tag {
-        font-size: 10px;
-      }
+.answer:hover { border-color: var(--red); }
+.answer:disabled { cursor: default; opacity: .8; }
 
-      .brand {
-        font-size: 15px;
-      }
-    }
-  </style>
+.feedback {
+  margin-top: 13px;
+  font-weight: bold;
+  min-height: 22px;
+}
+
+.lesson-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.motivation {
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  background: #171717;
+  border: 1px solid #442020;
+  border-radius: 16px;
+}
+
+.motivation h2 { color: var(--red); }
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  background: #050505;
+  border-top: 1px solid #3d2020;
+  color: #aaa;
+  line-height: 1.8;
+}
+
+footer strong { color: var(--red); }
+
+@media(max-width: 600px) {
+  header { padding: 14px 5%; }
+  nav { gap: 10px; }
+  nav a { font-size: 12px; }
+  .hero { min-height: 490px; padding-top: 70px; }
+  .lesson { padding: 20px; }
+  .lesson h2 { font-size: 26px; }
+  .lesson-buttons .btn { flex: 1; text-align: center; }
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="wrap top">
-      <div class="brand">COMO APRENDER A <span>PROGRAMAR</span></div>
-      <div class="tag">AULAS GRATUITAS</div>
+
+<header>
+  <div class="logo">COMO APRENDER A <span>PROGRAMAR</span></div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#aulas">Aulas</a>
+    <a href="#curso">Curso</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="tag">CURSO GRATUITO • COMEÇA DO ZERO</div>
+  <h1>APRENDE A <span>PROGRAMAR</span></h1>
+  <p>
+    Não precisas de saber nada para começar.
+    Aprende HTML, CSS e JavaScript através de vídeos,
+    explicações e desafios práticos.
+  </p>
+  <button class="btn" onclick="abrirAula(0)">
+    COMEÇAR A APRENDER →
+  </button>
+</section>
+
+<section id="aulas">
+  <h2 class="section-title">O TEU CAMINHO</h2>
+  <p class="section-subtitle">Aprende uma tecnologia de cada vez.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="number">AULA 01</div>
+      <h3>HTML</h3>
+      <p>Aprende a criar a estrutura das páginas da Internet.</p>
     </div>
-  </header>
-
-  <main class="wrap">
-
-    <section class="hero">
-      <div class="eyebrow">Aprende ao teu ritmo</div>
-
-      <h1>
-        O TEU FUTURO<br>
-        <span>COMEÇA AQUI!</span>
-      </h1>
-
-      <p class="intro">
-        Bem-vindo! Aqui vais encontrar vídeos e explicações
-        para aprender programação passo a passo.
-        Escolhe uma aula e começa a construir o teu futuro.
-      </p>
-
-      <a href="#aulas" class="btn-start">COMEÇAR A APRENDER →</a>
-    </section>
-
-    <section class="frases">
-      <h2>🔥 Nunca desistas de aprender</h2>
-
-      <div class="frase">
-        "Todos os programadores começaram por não saber nada."
-      </div>
-
-      <div class="frase">
-        "Um erro é apenas mais uma oportunidade para aprender."
-      </div>
-
-      <div class="frase">
-        "Cada linha de código aproxima-te do teu objetivo."
-      </div>
-    </section>
-
-    <section id="aulas">
-      <div class="section-head">
-        <h2>📚 As tuas aulas</h2>
-        <div class="count" id="lesson-count"></div>
-      </div>
-
-      <div class="grid" id="lessons"></div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <strong>O TEU FUTURO COMEÇA COM UMA LINHA DE CÓDIGO.</strong>
-      <br>
-      © <span id="year"></span> Como Aprender a Programar
-      <br>
-      Aprende, pratica e nunca deixes de evoluir. 🚀
+    <div class="card">
+      <div class="number">AULA 02</div>
+      <h3>CSS</h3>
+      <p>Aprende a dar cores, estilos e animações aos teus sites.</p>
     </div>
-  </footer>
+    <div class="card">
+      <div class="number">AULA 03</div>
+      <h3>JavaScript</h3>
+      <p>Aprende a criar botões e funcionalidades interativas.</p>
+    </div>
+  </div>
+</section>
 
-  <script src="videos.js"></script>
+<section id="curso">
+  <h2 class="section-title">SALA DE APRENDIZAGEM</h2>
+  <p class="section-subtitle">Assiste ao vídeo, aprende e responde ao desafio.</p>
 
-  <script>
-    const list = Array.isArray(window.LESSONS) ? window.LESSONS : [];
+  <div class="progress-area">
+    <div class="progress-info">
+      <span>O teu progresso</span>
+      <span id="progressText">0 de 3 aulas concluídas</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
 
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
+  <!-- AULA 1 -->
+  <article class="lesson active" id="lesson0">
+    <div class="lesson-label">AULA 01 • PRIMEIROS PASSOS</div>
+    <h2>O que é HTML?</h2>
+    <p>
+      HTML é a linguagem utilizada para organizar o conteúdo de uma página.
+      Com ela podes criar títulos, parágrafos, imagens, links e muito mais.
+    </p>
 
-    document.getElementById('lesson-count').textContent =
-      list.length + (list.length === 1 ? ' aula' : ' aulas');
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/ijv8-PeLZ_o"
+        title="Curso introdutório de HTML"
+        allowfullscreen loading="lazy"></iframe>
+    </div>
 
-    const root = document.getElementById('lessons');
+    <h3>O que vais aprender?</h3>
+    <ul>
+      <li>O que é HTML.</li>
+      <li>Como criar um ficheiro HTML.</li>
+      <li>Como escrever títulos e parágrafos.</li>
+      <li>Como organizar uma página.</li>
+    </ul>
 
-    if (!list.length) {
-      root.innerHTML =
-        '<div class="empty">Ainda não há aulas publicadas. Quando adicionares vídeos ao ficheiro <strong>videos.js</strong>, eles vão aparecer aqui.</div>';
-    } else {
-      root.innerHTML = list.map((item, i) => {
-        const video = item.youtubeId
-          ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeId)}" title="${escapeHtml(item.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
-          : '<div class="placeholder">Vídeo por adicionar</div>';
+    <h3>Exemplo de código</h3>
+    <pre class="code">&lt;h1&gt;Olá, mundo!&lt;/h1&gt;
+&lt;p&gt;Estou a aprender HTML.&lt;/p&gt;</pre>
 
-        return `
-          <article class="card">
-            <div class="video">${video}</div>
-            <div class="body">
-              <div class="lesson">AULA ${i + 1}</div>
-              <h3>${escapeHtml(item.title)}</h3>
-              <p class="desc">${escapeHtml(item.description || '')}</p>
-            </div>
-          </article>`;
-      }).join('');
+    <p>O primeiro código cria um título e um parágrafo numa página.</p>
+
+    <div class="challenge">
+      <h3>🧠 DESAFIO DA AULA 1</h3>
+      <p>Qual é a etiqueta HTML utilizada para criar o título principal?</p>
+      <div class="answers">
+        <button class="answer" onclick="responder(0,0)">A) &lt;p&gt;</button>
+        <button class="answer" onclick="responder(0,1)">B) &lt;h1&gt;</button>
+        <button class="answer" onclick="responder(0,2)">C) &lt;img&gt;</button>
+      </div>
+      <div class="feedback" id="feedback0"></div>
+    </div>
+
+    <div class="lesson-buttons">
+      <span></span>
+      <button class="btn" onclick="abrirAula(1)">IR PARA A AULA 2 →</button>
+    </div>
+  </article>
+
+  <!-- AULA 2 -->
+  <article class="lesson" id="lesson1">
+    <div class="lesson-label">AULA 02 • DESIGN DE SITES</div>
+    <h2>O que é CSS?</h2>
+    <p>
+      CSS é a linguagem que permite mudar a aparência de um site.
+      Podes escolher cores, tamanhos, tipos de letra, espaços e animações.
+    </p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/vwbegraDXD8"
+        title="Curso de CSS para iniciantes"
+        allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <h3>O que vais aprender?</h3>
+    <ul>
+      <li>Como funciona o CSS.</li>
+      <li>Como mudar as cores.</li>
+      <li>Como alterar o tamanho dos textos.</li>
+      <li>Como personalizar caixas e botões.</li>
+    </ul>
+
+    <h3>Exemplo de código</h3>
+    <pre class="code">h1 {
+  color: red;
+  font-size: 35px;
+}</pre>
+
+    <p>Este exemplo muda a cor e o tamanho dos títulos.</p>
+
+    <div class="challenge">
+      <h3>🧠 DESAFIO DA AULA 2</h3>
+      <p>Para que serve o CSS?</p>
+      <div class="answers">
+        <button class="answer" onclick="responder(1,0)">A) Para dar estilo ao site.</button>
+        <button class="answer" onclick="responder(1,1)">B) Para criar imagens.</button>
+        <button class="answer" onclick="responder(1,2)">C) Para escrever textos apenas.</button>
+      </div>
+      <div class="feedback" id="feedback1"></div>
+    </div>
+
+    <div class="lesson-buttons">
+      <button class="btn secondary" onclick="abrirAula(0)">← AULA ANTERIOR</button>
+      <button class="btn" onclick="abrirAula(2)">IR PARA A AULA 3 →</button>
+    </div>
+  </article>
+
+  <!-- AULA 3 -->
+  <article class="lesson" id="lesson2">
+    <div class="lesson-label">AULA 03 • INTERATIVIDADE</div>
+    <h2>O que é JavaScript?</h2>
+    <p>
+      JavaScript permite criar funcionalidades nos sites.
+      Com ele podes fazer botões responderem a cliques,
+      mostrar mensagens e atualizar conteúdos.
+    </p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/NLxbx8zPy9w"
+        title="Aprenda JavaScript em 10 minutos"
+        allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <h3>O que vais aprender?</h3>
+    <ul>
+      <li>O que é JavaScript.</li>
+      <li>Como criar variáveis.</li>
+      <li>Como utilizar funções.</li>
+      <li>Como fazer botões interativos.</li>
+    </ul>
+
+    <h3>Exemplo de código</h3>
+    <pre class="code">function mostrarMensagem() {
+  alert("Olá! Estou a programar!");
+}</pre>
+
+    <p>Este exemplo mostra uma mensagem quando a função é executada.</p>
+
+    <div class="challenge">
+      <h3>🧠 DESAFIO DA AULA 3</h3>
+      <p>Qual é uma das funções do JavaScript?</p>
+      <div class="answers">
+        <button class="answer" onclick="responder(2,0)">A) Apenas mudar a cor do fundo.</button>
+        <button class="answer" onclick="responder(2,1)">B) Criar interatividade no site.</button>
+        <button class="answer" onclick="responder(2,2)">C) Organizar apenas os títulos.</button>
+      </div>
+      <div class="feedback" id="feedback2"></div>
+    </div>
+
+    <div class="lesson-buttons">
+      <button class="btn secondary" onclick="abrirAula(1)">← AULA ANTERIOR</button>
+      <button class="btn" onclick="terminarCurso()">CONCLUIR CURSO ✓</button>
+    </div>
+  </article>
+
+  <div id="finished" class="motivation" style="display:none; margin-top:25px;">
+    <h2>🎉 PARABÉNS!</h2>
+    <p>Chegaste ao fim das três primeiras aulas. Já conheces HTML, CSS e JavaScript!</p>
+    <button class="btn" onclick="abrirAula(0)">REVER AS AULAS</button>
+  </div>
+</section>
+
+<section>
+  <div class="motivation">
+    <h2>NUNCA PARES DE APRENDER</h2>
+    <p>
+      Todos os programadores começaram por escrever a sua primeira linha de código.
+      Continua a praticar e constrói algo de que te orgulhes!
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>O TEU FUTURO COMEÇA COM UMA LINHA DE CÓDIGO.</strong>
+  <br>
+  COMO APRENDER A PROGRAMAR © 2026
+  <br>
+  Aprende. Pratica. Cria.
+</footer>
+
+<script>
+let aulaAtual = 0;
+let concluidas = [false, false, false];
+let respostas = [false, false, false];
+
+function abrirAula(numero) {
+  aulaAtual = numero;
+
+  document.querySelectorAll(".lesson").forEach((aula, i) => {
+    aula.classList.toggle("active", i === numero);
+
+    // Pausa os vídeos das aulas que não estão abertas
+    if (i !== numero) {
+      const iframe = aula.querySelector("iframe");
+      if (iframe) {
+        const src = iframe.src;
+        iframe.src = src;
+      }
     }
+  });
 
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[c]));
-    }
-  </script>
+  document.getElementById("finished").style.display = "none";
+  document.getElementById("curso").scrollIntoView({ behavior: "smooth" });
+}
+
+function responder(aula, opcao) {
+  if (respostas[aula]) return;
+
+  const corretas = [1, 0, 1];
+  const feedback = document.getElementById("feedback" + aula);
+  const botoes = document.querySelectorAll("#lesson" + aula + " .answer");
+
+  respostas[aula] = true;
+
+  if (opcao === corretas[aula]) {
+    feedback.textContent = "✓ Muito bem! Resposta correta!";
+    feedback.style.color = "#54df87";
+    concluidas[aula] = true;
+  } else {
+    feedback.textContent = "Ainda não! Revê a explicação e tenta novamente.";
+    feedback.style.color = "#ff7777";
+    respostas[aula] = false;
+  }
+
+  if (opcao === corretas[aula]) {
+    botoes.forEach(botao => botao.disabled = true);
+  }
+
+  atualizarProgresso();
+}
+
+function atualizarProgresso() {
+  const total = concluidas.filter(Boolean).length;
+  document.getElementById("progressText").textContent =
+    total + " de 3 aulas concluídas";
+  document.getElementById("progressFill").style.width =
+    (total / 3 * 100) + "%";
+}
+
+function terminarCurso() {
+  if (!concluidas.every(Boolean)) {
+    alert("Responde corretamente aos três desafios para concluir o curso!");
+    return;
+  }
+
+  document.getElementById("finished").style.display = "block";
+  document.getElementById("finished").scrollIntoView({ behavior: "smooth" });
+}
+
+atualizarProgresso();
+</script>
+
 </body>
 </html>
