@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt">
 <head>
@@ -5,77 +6,282 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Vídeos e textos para aprender a programar, passo a passo.">
   <title>Como Aprender a Programar</title>
+
   <style>
-    :root { color-scheme: dark; --bg:#070d18; --panel:#101b2d; --panel2:#14243b; --blue:#2583ff; --text:#f4f8ff; --muted:#a9bad1; }
-    * { box-sizing:border-box; }
-    body { margin:0;
-font-family:Arial,Helvetica,sans-serif;
-background:linear-gradient(135deg,#050505,#071b36,#001a33);
-color:var(--text);
-min-height:100vh;}
-    header { border-bottom:1px solid #203653; background:#081222eF; position:sticky; top:0; z-index:2; backdrop-filter:blur(10px); }
-    .wrap { width:min(1080px,92%); margin:auto; }
-    .top { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
-    .brand { font-size:19px; font-weight:800; letter-spacing:.2px; }
-    .brand span { color:#55a2ff; }
-    .tag { color:#bcd8ff; font-size:12px; border:1px solid #2b5b91; padding:7px 10px; border-radius:99px; }
-    .hero { padding:66px 0 42px; }
-    .eyebrow { color:#69adff; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
-    h1 { font-size:clamp(34px,6vw,58px); line-height:1.04; margin:14px 0; max-width:760px; }
-    h1 span { color:#55a2ff; }
-    .intro { color:var(--muted); font-size:17px; line-height:1.65; max-width:680px; }
-    .section-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:26px 0 18px; }
-    h2 { font-size:24px; margin:0; }
-    .count { color:var(--muted); font-size:13px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; padding-bottom:60px; }
-    .card { background:linear-gradient(145deg,var(--panel),#0d1727); border:1px solid #203653; border-radius:16px; overflow:hidden; }
-    .video { aspect-ratio:16/9; background:#050a12; }
-    .video iframe { width:100%; height:100%; border:0; display:block; }
-    .placeholder { height:100%; display:grid; place-items:center; color:#8ebeff; background:linear-gradient(135deg,#10294b,#07101e); font-size:14px; }
-    .body { padding:17px; }
-    .lesson { color:#68aaff; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; }
-    h3 { margin:8px 0; font-size:19px; }
-    .desc { color:var(--muted); font-size:14px; line-height:1.55; margin:0; white-space:pre-line; }
-    footer { border-top:1px solid #203653; padding:24px 0 34px; color:#91a5bf; font-size:13px; }
-    .empty { border:1px dashed #31547c; border-radius:14px; padding:24px; color:var(--muted); line-height:1.6; }
-    @media(max-width:600px) { .hero{padding-top:46px}.top{min-height:68px}.tag{font-size:10px} }
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --panel: #151515;
+      --panel2: #202020;
+      --red: #ff263d;
+      --red-dark: #a90020;
+      --text: #ffffff;
+      --muted: #b8b8b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, #510014 0%, transparent 48%),
+        linear-gradient(135deg, #050505, #160309, #080808);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(1080px, 92%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid #49101d;
+      background: rgba(8, 8, 8, .92);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      backdrop-filter: blur(12px);
+    }
+
+    .top {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .brand span {
+      color: var(--red);
+      text-shadow: 0 0 14px #ff263d;
+    }
+
+    .tag {
+      color: #ffb5c0;
+      font-size: 12px;
+      border: 1px solid #a90030;
+      padding: 8px 12px;
+      border-radius: 99px;
+      background: #28000b;
+    }
+
+    .hero {
+      padding: 90px 0 65px;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: #ff6577;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 1.03;
+      margin: 18px 0;
+      max-width: 800px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: var(--red);
+      text-shadow: 0 0 12px #ff263d, 0 0 35px #a90020;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 680px;
+    }
+
     .btn-start {
-  display:inline-block;
-  margin-top:20px;
-  padding:15px 28px;
-  background:#1683ff;
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-  border-radius:12px;
-  transition:0.3s;
-}
+      display: inline-block;
+      margin-top: 22px;
+      padding: 16px 30px;
+      background: linear-gradient(135deg, #ff263d, #a90020);
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      border-radius: 12px;
+      box-shadow: 0 0 22px #ff263d55;
+      transition: .3s;
+    }
 
-.btn-start:hover {
-  background:#55a2ff;
-  transform:scale(1.05);
-}
+    .btn-start:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 0 32px #ff263d99;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 30px 0 20px;
+    }
+
+    h2 {
+      font-size: 27px;
+      margin: 0;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #1b1b1b, #101010);
+      border: 1px solid #48101c;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: .3s;
+      box-shadow: 0 8px 25px #00000055;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: var(--red);
+      box-shadow: 0 0 24px #ff263d30;
+    }
+
+    .video {
+      aspect-ratio: 16/9;
+      background: #050505;
+    }
+
+    .video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #ff6577;
+      background: linear-gradient(135deg, #30000c, #080808);
+      font-size: 14px;
+    }
+
+    .body {
+      padding: 20px;
+    }
+
+    .lesson {
+      color: #ff536a;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      margin: 10px 0;
+      font-size: 20px;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+      white-space: pre-line;
+    }
+
     .frases {
-  margin: 60px 0;
-}
+      margin: 45px 0 65px;
+    }
 
-.frase {
-  background: #10294b;
-  border: 1px solid #1683ff;
-  padding: 22px;
-  margin: 15px 0;
-  border-radius: 14px;
-  color: white;
-  font-size: 17px;
-  transition: 0.3s;
-}
+    .frase {
+      background: linear-gradient(120deg, #1b1013, #111111);
+      border: 1px solid #641225;
+      border-left: 4px solid var(--red);
+      padding: 23px;
+      margin: 16px 0;
+      border-radius: 13px;
+      color: white;
+      font-size: 16px;
+      line-height: 1.6;
+      transition: .3s;
+    }
 
-.frase:hover {
-  transform: translateY(-4px);
-  background: #153b68;
-}
+    .frase:hover {
+      transform: translateX(6px);
+      border-color: var(--red);
+      box-shadow: 0 0 18px #ff263d25;
+    }
+
+    .empty {
+      border: 1px dashed #8b2638;
+      border-radius: 14px;
+      padding: 24px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid #48101c;
+      padding: 35px 0;
+      color: #aaa;
+      font-size: 13px;
+      text-align: center;
+      background: #090909;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: var(--red);
+    }
+
+    @media(max-width: 600px) {
+      .hero {
+        padding-top: 55px;
+      }
+
+      .top {
+        min-height: 68px;
+      }
+
+      .tag {
+        font-size: 10px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header>
     <div class="wrap top">
@@ -83,59 +289,106 @@ min-height:100vh;}
       <div class="tag">AULAS GRATUITAS</div>
     </div>
   </header>
+
   <main class="wrap">
+
     <section class="hero">
       <div class="eyebrow">Aprende ao teu ritmo</div>
-      <h1>O TEU FUTURO<br><span>COMEÇA AQUI!</span></h1>
-      <p class="intro">Bem-vindo! Aqui vais encontrar vídeos e explicações para aprender programação passo a passo. Escolhe uma aula e começa.</p>
-      <a href="#aulas" class="btn-start">COMEÇAR A APRENDER</a>
+
+      <h1>
+        O TEU FUTURO<br>
+        <span>COMEÇA AQUI!</span>
+      </h1>
+
+      <p class="intro">
+        Bem-vindo! Aqui vais encontrar vídeos e explicações
+        para aprender programação passo a passo.
+        Escolhe uma aula e começa a construir o teu futuro.
+      </p>
+
+      <a href="#aulas" class="btn-start">COMEÇAR A APRENDER →</a>
     </section>
-    html {
-  scroll-behavior: smooth;
-}
+
+    <section class="frases">
+      <h2>🔥 Nunca desistas de aprender</h2>
+
+      <div class="frase">
+        "Todos os programadores começaram por não saber nada."
+      </div>
+
+      <div class="frase">
+        "Um erro é apenas mais uma oportunidade para aprender."
+      </div>
+
+      <div class="frase">
+        "Cada linha de código aproxima-te do teu objetivo."
+      </div>
+    </section>
+
     <section id="aulas">
-      <section class="frases">
-  <h2>💡 Frases para nunca desistires</h2>
-
-  <div class="frase">
-    "Todos os programadores começaram por não saber nada."
-  </div>
-
-  <div class="frase">
-    "Um erro é apenas mais uma oportunidade para aprender."
-  </div>
-
-  <div class="frase">
-    "Cada linha de código aproxima-te do teu objetivo."
-  </div>
-</section>
       <div class="section-head">
-        <h2>As aulas</h2>
+        <h2>📚 As tuas aulas</h2>
         <div class="count" id="lesson-count"></div>
       </div>
+
       <div class="grid" id="lessons"></div>
     </section>
+
   </main>
-  <footer><div class="wrap">© <span id="year"></span> Como Aprender a Programar · Conteúdo publicado pelo administrador.</div></footer>
+
+  <footer>
+    <div class="wrap">
+      <strong>O TEU FUTURO COMEÇA COM UMA LINHA DE CÓDIGO.</strong>
+      <br>
+      © <span id="year"></span> Como Aprender a Programar
+      <br>
+      Aprende, pratica e nunca deixes de evoluir. 🚀
+    </div>
+  </footer>
+
   <script src="videos.js"></script>
+
   <script>
     const list = Array.isArray(window.LESSONS) ? window.LESSONS : [];
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('lesson-count').textContent = list.length + (list.length === 1 ? ' aula' : ' aulas');
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    document.getElementById('lesson-count').textContent =
+      list.length + (list.length === 1 ? ' aula' : ' aulas');
+
     const root = document.getElementById('lessons');
+
     if (!list.length) {
-      root.innerHTML = '<div class="empty">Ainda não há aulas publicadas. Quando adicionares vídeos ao ficheiro <strong>videos.js</strong>, eles vão aparecer aqui.</div>';
+      root.innerHTML =
+        '<div class="empty">Ainda não há aulas publicadas. Quando adicionares vídeos ao ficheiro <strong>videos.js</strong>, eles vão aparecer aqui.</div>';
     } else {
       root.innerHTML = list.map((item, i) => {
         const video = item.youtubeId
           ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeId)}" title="${escapeHtml(item.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
           : '<div class="placeholder">Vídeo por adicionar</div>';
-        return `<article class="card"><div class="video">${video}</div><div class="body"><div class="lesson">AULA ${i + 1}</div><h3>${escapeHtml(item.title)}</h3><p class="desc">${escapeHtml(item.description || '')}</p></div></article>`;
+
+        return `
+          <article class="card">
+            <div class="video">${video}</div>
+            <div class="body">
+              <div class="lesson">AULA ${i + 1}</div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p class="desc">${escapeHtml(item.description || '')}</p>
+            </div>
+          </article>`;
       }).join('');
     }
+
     function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
     }
- <script src="videos.js"></script>
+  </script>
 </body>
 </html>
